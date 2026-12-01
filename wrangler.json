@@ -6,6 +6,7 @@
     "nodejs_compat"
   ],
   "main": "@tanstack/react-start/server-entry",
+  "routes": [{ "pattern": "afifvdin.com", "custom_domain": true }],
   "vars": {
     "MY_VAR": "Hello from Cloudflare"
   }
