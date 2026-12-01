@@ -69,10 +69,17 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
   ),
 });
 
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}})()`;
+
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Runs before paint so the saved theme never flashes the other one */}
+        <script
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: static string
+          dangerouslySetInnerHTML={{ __html: themeScript }}
+        />
         <HeadContent />
       </head>
       <body className="font-sans antialiased">

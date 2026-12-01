@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRightIcon } from "lucide-react";
+import { ArrowUpRightIcon, MoonIcon, SunIcon } from "lucide-react";
 import { AlphaMark } from "@/components/logo";
 
 const elsewhere = [
@@ -16,7 +16,7 @@ export function Navbar() {
             <AlphaMark className="text-brand h-[18px] w-auto transition-transform duration-300 group-hover:-rotate-12" />
             Afifudin
           </span>
-          <span className="eyebrow mt-1.5 block text-[10px]">
+          <span className="eyebrow mt-1.5 block text-[10px] whitespace-nowrap">
             afifvdin.com / apps
           </span>
         </Link>
@@ -33,9 +33,34 @@ export function Navbar() {
               <ArrowUpRightIcon className="size-3.5 opacity-60" />
             </a>
           ))}
+          <ThemeToggle />
         </div>
       </nav>
     </header>
+  );
+}
+
+// The icon follows the data-theme attribute through CSS, so the server and
+// the client render the same markup whatever theme is saved.
+function ThemeToggle() {
+  return (
+    <button
+      type="button"
+      aria-label="Switch between light and dark theme"
+      title="Switch theme"
+      onClick={() => {
+        const root = document.documentElement;
+        const next = root.dataset.theme === "dark" ? "light" : "dark";
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem("theme", next);
+        } catch {}
+      }}
+      className="btn border-line hover:border-foreground/30 cursor-pointer border px-2.5"
+    >
+      <MoonIcon className="size-4 dark:hidden" />
+      <SunIcon className="hidden size-4 dark:block" />
+    </button>
   );
 }
 
