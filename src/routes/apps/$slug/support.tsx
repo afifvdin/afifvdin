@@ -25,10 +25,7 @@ function SupportPage() {
         Found a bug, have a question, or want to suggest something? Send an
         email and I'll get back to you.
       </p>
-      <a
-        href={mailto}
-        className="bg-foreground text-background inline-flex rounded-full px-4 py-2 text-sm font-medium transition-opacity hover:opacity-80"
-      >
+      <a href={mailto} className="btn btn-primary">
         Email {SUPPORT_EMAIL}
       </a>
     </AppDoc>

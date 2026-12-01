@@ -22,21 +22,23 @@ function RouteComponent() {
   });
 
   return (
-    <div className="mx-auto max-w-2xl space-y-8 p-4 sm:p-16">
+    <div className="mx-auto max-w-2xl space-y-8 px-4 py-10 sm:px-6 sm:py-16">
       <div>
-        <h1 className="font-departure text-3xl uppercase">
+        <p className="eyebrow">Demo · 2024</p>
+        <h1 className="mt-2 font-serif text-4xl leading-[1.05] tracking-tight text-balance">
           POS Tagging for Informal Data in Platform X Using Word2Vec and
           Bidirectional LSTM
         </h1>
         <a
           target="_blank"
+          rel="noreferrer"
           href="https://ieeexplore.ieee.org/document/10845574"
-          className="text-blue-500 underline"
+          className="text-brand mt-3 inline-block text-sm font-medium hover:underline"
         >
-          IEEE Xplore
+          IEEE Xplore ↗
         </a>
       </div>
-      <p>
+      <p className="text-muted-foreground text-pretty">
         Unstructured and informal Indonesian text poses challenges for NLP tasks
         like POS tagging. This study applies a Bidirectional LSTM with Skip-Gram
         word embeddings to capture contextual and semantic meaning, achieving a
@@ -45,14 +47,12 @@ function RouteComponent() {
       </p>
       <div>
         <div className="space-y-2">
-          <p className="font-departure uppercase">
-            Insert your text (max 74 tokens)
-          </p>
+          <p className="eyebrow">Insert your text (max 74 tokens)</p>
           <div className="flex items-center gap-2">
             <Input
               value={value}
               onChange={(v) => setValue(v.target.value)}
-              className="rounded-none shadow-none"
+              className="bg-surface border-line h-10 rounded-[4px] shadow-none"
               placeholder="Aku suka makan nasi goreng"
             />
             <Button
@@ -61,7 +61,7 @@ function RouteComponent() {
               }}
               disabled={predict.isFetching}
               size="icon"
-              className="cursor-pointer rounded-none border border-blue-500 bg-blue-100 text-black hover:bg-blue-200"
+              className="bg-brand text-background size-10 rounded-[4px] hover:opacity-90"
             >
               {predict.isFetching ? (
                 <LoaderIcon className="animate-spin" />
@@ -75,10 +75,12 @@ function RouteComponent() {
               return (
                 <p
                   key={i}
-                  className="flex items-baseline gap-1 border border-blue-500 bg-blue-100 px-2 py-1 leading-0"
+                  className="panel flex items-baseline gap-1.5 px-2 py-1"
                 >
-                  <span className="!text-base">{word}</span>
-                  <span className="!text-xs">{tag}</span>
+                  <span>{word}</span>
+                  <span className="text-brand font-mono text-[11px]">
+                    {tag}
+                  </span>
                 </p>
               );
             })}

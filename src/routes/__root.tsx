@@ -4,9 +4,7 @@ import {
   Scripts,
   createRootRouteWithContext,
 } from "@tanstack/react-router";
-import "@fontsource/inter";
-import "@fontsource/inter/500.css";
-import "@fontsource/inter/600.css";
+import "@fontsource-variable/dm-sans";
 import "@fontsource/instrument-serif/400.css";
 import "@fontsource/instrument-serif/400-italic.css";
 import appCss from "../styles.css?url";
@@ -35,7 +33,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
         content:
           "Afifudin is a software engineer who builds apps for iPhone and the web.",
       },
-      { name: "theme-color", content: "#f6f1e6" },
+      { name: "theme-color", content: "#fafafa" },
       { property: "og:title", content: "Afifudin" },
       {
         property: "og:description",
@@ -59,9 +57,12 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 
   shellComponent: RootDocument,
   notFoundComponent: () => (
-    <div className="mx-auto max-w-3xl px-4 py-24">
-      <h1 className="font-serif text-5xl">Page not found</h1>
-      <Link to="/" className="text-brand mt-4 inline-block underline">
+    <div className="mx-auto max-w-5xl px-4 py-24 sm:px-6">
+      <p className="eyebrow">404</p>
+      <h1 className="mt-2 font-serif text-5xl tracking-tight">
+        Page not found
+      </h1>
+      <Link to="/" className="btn btn-soft mt-6">
         Back to all apps
       </Link>
     </div>

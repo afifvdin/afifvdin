@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRightIcon } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { type App, type AppStatus, statusLabel } from "@/data/apps";
 import { cn } from "@/lib/utils";
@@ -38,23 +37,33 @@ const statusTone: Record<AppStatus, string> = {
   personal: "bg-violet-400",
 };
 
-export function StatusPill({
-  status,
+export function StatusDot({ status }: { status: AppStatus }) {
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        "mr-1.5 inline-block size-1.5 rounded-full align-middle",
+        statusTone[status],
+      )}
+    />
+  );
+}
+
+// Label over value, the way a spec sheet lists things
+export function Fact({
+  label,
+  children,
   className,
 }: {
-  status: AppStatus;
+  label: string;
+  children: React.ReactNode;
   className?: string;
 }) {
   return (
-    <span
-      className={cn(
-        "inline-flex items-center gap-1.5 rounded-full bg-white/70 px-2.5 py-1 text-xs text-neutral-700",
-        className,
-      )}
-    >
-      <span className={cn("size-1.5 rounded-full", statusTone[status])} />
-      {statusLabel[status]}
-    </span>
+    <div className={cn("min-w-0", className)}>
+      <dt className="eyebrow text-[10px]">{label}</dt>
+      <dd className="mt-1 truncate text-sm font-medium whitespace-nowrap">{children}</dd>
+    </div>
   );
 }
 
@@ -77,34 +86,22 @@ export function AppMedia({
   media: NonNullable<App["media"]>;
   className?: string;
 }) {
+  // Phone media has the iPhone frame and the app's tint baked in.
+  const look = media.phone
+    ? "mx-auto w-52"
+    : "w-full rounded-[4px] bg-black/10 shadow-[0_10px_28px_-14px_rgb(20_30_60/0.45)]";
   if (media.type === "video") {
     return (
       <AutoVideo
         src={media.src}
         poster={media.poster}
         aria-label={media.alt}
-        className={cn(
-          // Phone videos have the iPhone frame and card colour baked in.
-          media.phone
-            ? "mx-auto w-52"
-            : "w-full rounded-xl bg-black/10 shadow-[0_12px_30px_-12px_rgb(60_40_20/0.35)]",
-          className,
-        )}
+        className={cn(look, className)}
       />
     );
   }
   return (
-    <img
-      src={media.src}
-      alt={media.alt}
-      className={cn(
-        // Phone screenshots have the iPhone frame baked in.
-        media.phone
-          ? "mx-auto w-52"
-          : "w-full rounded-xl shadow-[0_12px_30px_-12px_rgb(60_40_20/0.35)]",
-        className,
-      )}
-    />
+    <img src={media.src} alt={media.alt} className={cn(look, className)} />
   );
 }
 
@@ -113,45 +110,68 @@ export function AppCard({ app, featured }: { app: App; featured?: boolean }) {
     <Link
       to="/apps/$slug"
       params={{ slug: app.slug }}
-      style={{ backgroundColor: app.tint }}
-      className="group relative flex h-full flex-col overflow-hidden rounded-[28px] p-5 text-neutral-800 transition-transform duration-300 hover:-translate-y-1 sm:p-6"
+      className={cn(
+        "panel group hover:border-foreground/30 flex h-full overflow-hidden transition-colors",
+        featured ? "flex-col sm:flex-row" : "flex-col",
+      )}
     >
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <AppIcon app={app} className="size-11 text-[2.75rem]" />
-          <div className="leading-tight">
-            <p className="font-medium">{app.name}</p>
-            <p className="text-sm text-neutral-600">{app.platform}</p>
-          </div>
+      {app.media && (
+        <div
+          style={{ backgroundColor: app.tint }}
+          className={cn(
+            "relative overflow-hidden",
+            featured ? "sm:order-2 sm:w-[46%]" : "",
+            app.media.phone
+              ? "h-64 px-6 pt-7"
+              : "grid place-items-center p-5 sm:p-6",
+          )}
+        >
+          <AppMedia
+            media={app.media}
+            className="transition-transform duration-500 ease-out group-hover:-translate-y-1"
+          />
         </div>
-        <span className="grid size-9 place-items-center rounded-full bg-white/80 transition-transform duration-300 group-hover:rotate-45">
-          <ArrowUpRightIcon className="size-4" />
-        </span>
-      </div>
+      )}
 
-      <div
-        className={cn(
-          "flex flex-1 gap-6 pt-8",
-          featured ? "flex-col sm:flex-row sm:items-end" : "flex-col",
-        )}
-      >
-        <div className={cn("space-y-3", featured && "sm:max-w-xs sm:pb-2")}>
-          <h3 className="font-serif text-3xl leading-none sm:text-4xl">
-            {app.tagline}
-          </h3>
-          <StatusPill status={app.status} />
+      <div className="flex flex-1 flex-col p-[17px]">
+        <div className="flex items-start justify-between gap-3">
+          <p className="eyebrow pt-1 tracking-normal normal-case">
+            {app.platform}
+          </p>
+          <AppIcon app={app} className="size-8 text-[2rem]" />
         </div>
-        {app.media && (
-          <div
-            className={cn(
-              "mt-auto transition-transform duration-500 group-hover:-rotate-1",
-              featured && "sm:flex-1",
-              app.media.phone && "-mb-16",
-            )}
+
+        <h3 className="mt-1 text-lg leading-snug font-medium">{app.name}</h3>
+        <p
+          className={cn(
+            "mt-1 font-serif leading-[1.05] tracking-tight",
+            featured ? "text-[34px] sm:text-[40px]" : "text-[30px]",
+          )}
+        >
+          {app.tagline}
+        </p>
+
+        <div className="mt-auto pt-5">
+          <dl className="border-line grid grid-cols-[minmax(0,1fr)_auto_auto] gap-x-6 border-t pt-4">
+            <Fact label="Platform">{app.platform.split(",")[0]}</Fact>
+            <Fact label="Status">
+              <StatusDot status={app.status} />
+              {statusLabel[app.status]}
+            </Fact>
+            <Fact label="Year" className="text-right">
+              {app.year}
+            </Fact>
+          </dl>
+        </div>
+        <p className="text-brand mt-4 text-sm font-medium">
+          View app
+          <span
+            aria-hidden
+            className="ml-1 inline-block transition-transform duration-300 group-hover:translate-x-1"
           >
-            <AppMedia media={app.media} />
-          </div>
-        )}
+            →
+          </span>
+        </p>
       </div>
     </Link>
   );

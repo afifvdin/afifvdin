@@ -1,37 +1,38 @@
 import { Link } from "@tanstack/react-router";
+import { ArrowUpRightIcon } from "lucide-react";
 import { AlphaMark } from "@/components/logo";
+
+const elsewhere = [
+  { label: "GitHub", href: "https://github.com/afifvdin" },
+  { label: "X", href: "https://x.com/afifvdin" },
+];
 
 export function Navbar() {
   return (
-    <header>
-      <nav className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-6 sm:px-6">
-        <Link
-          to="/"
-          className="flex items-center gap-2.5 font-serif text-2xl leading-none"
-        >
-          <AlphaMark className="text-brand h-5 w-auto" />
-          Afifudin
-        </Link>
-        <div className="flex items-center gap-4 text-sm">
-          <span className="text-muted-foreground max-sm:hidden">
-            Elsewhere —
+    <header className="border-line border-b">
+      <nav className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+        <Link to="/" className="group">
+          <span className="flex items-center gap-2 font-serif text-[26px] leading-none tracking-tight">
+            <AlphaMark className="text-brand h-[18px] w-auto transition-transform duration-300 group-hover:-rotate-12" />
+            Afifudin
           </span>
-          <a
-            href="https://github.com/afifvdin"
-            target="_blank"
-            rel="noreferrer"
-            className="hover:text-brand transition-colors"
-          >
-            GitHub
-          </a>
-          <a
-            href="https://x.com/afifvdin"
-            target="_blank"
-            rel="noreferrer"
-            className="hover:text-brand transition-colors"
-          >
-            X
-          </a>
+          <span className="eyebrow mt-1.5 block text-[10px]">
+            afifvdin.com / apps
+          </span>
+        </Link>
+        <div className="flex items-center gap-1.5">
+          {elsewhere.map((link, i) => (
+            <a
+              key={link.href}
+              href={link.href}
+              target="_blank"
+              rel="noreferrer"
+              className={i === 0 ? "btn btn-soft" : "btn hover:bg-foreground/5"}
+            >
+              {link.label}
+              <ArrowUpRightIcon className="size-3.5 opacity-60" />
+            </a>
+          ))}
         </div>
       </nav>
     </header>
@@ -40,11 +41,22 @@ export function Navbar() {
 
 export function Footer() {
   return (
-    <footer className="text-muted-foreground mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-10 text-sm sm:px-6">
-      <p>© {new Date().getFullYear()} Muhammad Afifudin Abdullah</p>
-      <a href="mailto:hi@afifvdin.com" className="hover:text-foreground">
-        hi@afifvdin.com
-      </a>
+    <footer className="mx-auto max-w-5xl px-4 sm:px-6">
+      <div className="border-line flex flex-wrap items-center justify-between gap-2 border-t py-9 font-mono text-xs">
+        <p>
+          <span className="uppercase">Afifudin</span>
+          <span className="text-muted-foreground">
+            {" "}
+            / © {new Date().getFullYear()} Muhammad Afifudin Abdullah
+          </span>
+        </p>
+        <a
+          href="mailto:hi@afifvdin.com"
+          className="text-muted-foreground hover:text-brand transition-colors"
+        >
+          hi@afifvdin.com
+        </a>
+      </div>
     </footer>
   );
 }
